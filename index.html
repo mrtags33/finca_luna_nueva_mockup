@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finca Luna Nueva Lodge — Regenerative Rainforest Eco-Lodge, Costa Rica</title>
+  <meta name="description" content="A 207-acre regenerative rainforest eco-lodge in Costa Rica. Farm-to-table dining, nature tours, and Sacred Seeds Sanctuary. 25 minutes from La Fortuna.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────────── */
+    :root {
+      --f950: #050e07;
+      --f900: #0a1a0f;
+      --f800: #0d2218;
+      --f700: #142d1e;
+      --f600: #1e4a2e;
+      --f500: #2d6b42;
+      --f400: #3d8a58;
+      --sage: #6b9e7a;
+      --sage-lt: #a8cfb7;
+      --cream: #f7f2ea;
+      --parch: #ede5d4;
+      --stone: #ccc8be;
+      --e600: #8b5a2b;
+      --e500: #b87d4b;
+      --e400: #d4a574;
+      --e300: #eacba0;
+      --text: #19190f;
+      --text2: #4a4a3a;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ─── RESET ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button, input, select { font-family: inherit; border: none; outline: none; }
+
+    /* ─── GRAIN ──────────────────────────────────────────────── */
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px;
+    }
+
+    /* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+    .display {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+    }
+    .display-italic {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+    .eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .body-copy {
+      font-family: 'Jost', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--text2);
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.75rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.5s var(--ease-out),
+                  padding 0.4s var(--ease-out),
+                  box-shadow 0.4s ease;
+    }
+    #nav.scrolled {
+      background: rgba(9, 21, 13, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 1.1rem 3rem;
+      box-shadow: 0 4px 60px rgba(0,0,0,0.35);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--f500);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+      font-style: italic;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: white;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+    .nav-logo-text span {
+      display: block;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--e400);
+      transition: width 0.3s var(--ease-out);
+    }
+    .nav-links a:hover { color: white; }
+    .nav-links a:hover::after { width: 100%; }
+    .btn-nav-book {
+      background: var(--e500);
+      color: white;
+      padding: 0.65rem 1.5rem;
+      border-radius: 2px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.2s ease, transform 0.2s var(--ease-spring);
+      cursor: pointer;
+    }
+    .btn-nav-book:hover {
+      background: var(--e400);
+      transform: translateY(-1px);
+    }
+    .btn-nav-book:active { transform: translateY(0); }
+
+    /* ─── HAMBURGER ──────────────────────────────────────────── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: white;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 100px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 30%, rgba(10,26,15,0.72) 0%, transparent 100%),
+        radial-gradient(ellipse 50% 50% at 85% 15%, rgba(10,26,15,0.6) 0%, transparent 100%),
+        radial-gradient(ellipse 80% 50% at 50% 110%, rgba(10,26,15,0.95) 0%, transparent 100%),
+        radial-gradient(ellipse 100% 80% at 50% 50%, rgba(13,34,24,0.65) 0%, rgba(10,26,15,0.85) 100%);
+      background-color: #0a1a0f;
+    }
+    #hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image: url('https://fincalunanuevalodge.com/wp-content/uploads/2016/10/FARM-TOUR-scaled.jpeg');
+      background-size: cover;
+      background-position: center 40%;
+      filter: saturate(0.7) brightness(0.45);
+      transform: scale(1.04);
+      transition: transform 8s ease-out;
+    }
+
+    /* Animated bokeh dots */
+    .hero-bokeh {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+      opacity: 0;
+      animation: bokehFloat linear infinite;
+    }
+
+    @keyframes bokehFloat {
+      0%   { opacity: 0; transform: translateY(0) scale(1); }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 0 1.5rem;
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      color: var(--sage-lt);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      height: 1px;
+      width: 40px;
+      background: var(--sage);
+      opacity: 0.6;
+    }
+
+    .hero-headline {
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .hero-headline em {
+      color: var(--sage-lt);
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      color: rgba(247,242,234,0.6);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 520px;
+      margin: 0 auto 3rem;
+    }
+
+    /* ─── BOOKING WIDGET ─────────────────────────────────────── */
+    .booking-widget {
+      background: white;
+      border-radius: 4px;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      box-shadow:
+        0 20px 80px rgba(5,14,7,0.55),
+        0 4px 16px rgba(5,14,7,0.3);
+    }
+    .booking-field {
+      flex: 1;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .booking-field:hover { background: #faf8f4; }
+    .booking-field + .booking-field::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: #e8e3db;
+    }
+    .booking-field label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--f600);
+      cursor: pointer;
+    }
+    .booking-field input,
+    .booking-field select {
+      background: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text);
+      cursor: pointer;
+      width: 100%;
+    }
+    .booking-field select {
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .booking-field input::-webkit-datetime-edit {
+      padding: 0;
+    }
+    .btn-book-hero {
+      background: var(--e500);
+      color: white;
+      padding: 0 2.2rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      white-space: nowrap;
+      border-radius: 0;
+    }
+    .btn-book-hero:hover { background: var(--e600); }
+    .btn-book-hero:active { background: var(--e600); }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(247,242,234,0.4);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(247,242,234,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(1); opacity: 0.4; }
+      50% { transform: scaleY(0.6); opacity: 0.2; }
+    }
+
+    /* ─── STATS STRIP ────────────────────────────────────────── */
+    #stats {
+      background: var(--cream);
+      padding: 3.5rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .stat-item {
+      padding: 0 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .stat-item + .stat-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10%;
+      bottom: 10%;
+      width: 1px;
+      background: var(--stone);
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--f600);
+      line-height: 1;
+      display: block;
+    }
+    .stat-unit {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--e500);
+      display: block;
+      margin-top: 0.25rem;
+    }
+    .stat-desc {
+      font-size: 0.8rem;
+      color: var(--text2);
+      margin-top: 0.4rem;
+      font-weight: 300;
+    }
+
+    /* ─── SECTION HELPERS ────────────────────────────────────── */
+    .section-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+    .section-header {
+      margin-bottom: 4rem;
+    }
+    .section-header.centered { text-align: center; }
+
+    /* ─── WAVE DIVIDERS ──────────────────────────────────────── */
+    .wave-top, .wave-bottom {
+      display: block;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin-bottom: -1px;
+    }
+    .wave-top svg, .wave-bottom svg {
+      display: block;
+      width: 100%;
+    }
+
+    /* ─── ROOMS ──────────────────────────────────────────────── */
+    #rooms {
+      background: var(--parch);
+      padding: 6rem 0 7rem;
+    }
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .room-card {
+      background: white;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(14,34,22,0.1), 0 2px 8px rgba(14,34,22,0.06);
+      transition: transform 0.4s var(--ease-spring), box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+    .room-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 80px rgba(14,34,22,0.18), 0 4px 16px rgba(14,34,22,0.1);
+    }
+    .room-card:active { transform: translateY(-2px); }
+
+    .room-img-wrap {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+    }
+    .room-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .room-card:hover .room-img-wrap img { transform: scale(1.04); }
+
+    .room-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,26,15,0.7) 0%, rgba(10,26,15,0.1) 50%, transparent 100%);
+    }
+    .room-badge {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      background: var(--e500);
+      color: white;
+      padding: 0.35rem 0.9rem;
+      border-radius: 2px;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .room-body {
+      padding: 1.75rem 2rem;
+    }
+    .room-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: var(--f700);
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+    .room-desc {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+    .room-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .amenity-tag {
+      background: var(--parch);
+      color: var(--f600);
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .room-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.25rem;
+      border-top: 1px solid #f0ebe2;
+    }
+    .room-rate {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: var(--text2);
+    }
+    .btn-room {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--f500);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: gap 0.3s var(--ease-spring), color 0.2s ease;
+    }
+    .btn-room:hover { color: var(--f600); gap: 0.85rem; }
+    .btn-room svg { transition: transform 0.3s var(--ease-spring); }
+    .btn-room:hover svg { transform: translateX(3px); }
+
+    /* ─── STORY ──────────────────────────────────────────────── */
+    #story {
+      background: var(--f800);
+      color: var(--cream);
+      padding: 7rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    #story::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(45,107,66,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .story-img-wrap {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .story-img-wrap img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+    }
+    .story-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(30,74,46,0.3) 0%, transparent 60%);
+      mix-blend-mode: multiply;
+    }
+    .story-accent-line {
+      width: 3px;
+      height: 48px;
+      background: var(--e500);
+      margin-bottom: 2rem;
+    }
+    .story-eyebrow {
+      color: var(--sage-lt);
+      margin-bottom: 1.25rem;
+    }
+    .story-headline {
+      font-size: clamp(2.5rem, 4vw, 3.8rem);
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+    .story-body {
+      color: rgba(247,242,234,0.7);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .story-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .story-stat {
+      padding: 1.25rem;
+      border: 1px solid rgba(247,242,234,0.12);
+      border-radius: 3px;
+      background: rgba(247,242,234,0.04);
+    }
+    .story-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--e400);
+      display: block;
+      line-height: 1;
+    }
+    .story-stat-label {
+      font-size: 0.75rem;
+      color: rgba(247,242,234,0.55);
+      margin-top: 0.4rem;
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    /* ─── ACTIVITIES ─────────────────────────────────────────── */
+    #activities {
+      background: var(--cream);
+      padding: 7rem 0;
+    }
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .activity-card {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(14,34,22,0.1);
+      transition: transform 0.4s var(--ease-spring), box-shadow 0.4s ease;
+      cursor: pointer;
+      background: white;
+    }
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 60px rgba(14,34,22,0.18);
+    }
+    .activity-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+    .activity-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .activity-card:hover .activity-img-wrap img { transform: scale(1.05); }
+    .activity-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,26,15,0.6) 0%, transparent 60%);
+    }
+    .activity-body {
+      padding: 1.4rem 1.5rem;
+    }
+    .activity-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--f700);
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+    }
+    .activity-desc {
+      font-size: 0.825rem;
+      font-weight: 300;
+      color: var(--text2);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+    .btn-activity {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--f500);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: gap 0.3s var(--ease-spring);
+    }
+    .btn-activity:hover { gap: 0.7rem; }
+
+    /* ─── BOOK DIRECT BANNER ─────────────────────────────────── */
+    #book-direct {
+      background: var(--f700);
+      padding: 6rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #book-direct::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(45,107,66,0.3) 0%, transparent 100%),
+        radial-gradient(ellipse 60% 80% at 80% 50%, rgba(29,74,46,0.2) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    .book-direct-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .book-direct-eyebrow {
+      color: var(--e400);
+      margin-bottom: 1.25rem;
+    }
+    .book-direct-headline {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .book-direct-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.2rem;
+      color: rgba(247,242,234,0.65);
+      margin-bottom: 2.5rem;
+      line-height: 1.6;
+    }
+    .book-direct-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .book-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: rgba(247,242,234,0.7);
+      font-size: 0.8rem;
+      font-weight: 300;
+    }
+    .book-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--e400);
+      flex-shrink: 0;
+    }
+    .btn-book-direct {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--e500);
+      color: white;
+      padding: 1.1rem 2.5rem;
+      border-radius: 3px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+      box-shadow: 0 8px 32px rgba(184,125,75,0.35);
+    }
+    .btn-book-direct:hover {
+      background: var(--e400);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 48px rgba(184,125,75,0.4);
+    }
+    .btn-book-direct:active { transform: translateY(0); }
+
+    /* ─── PRESS ──────────────────────────────────────────────── */
+    #press {
+      background: var(--parch);
+      padding: 5rem 0;
+    }
+    .press-intro {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .press-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+    .press-logo-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: rgba(26,26,20,0.45);
+      letter-spacing: 0.08em;
+      transition: color 0.2s ease;
+      font-style: italic;
+    }
+    .press-logo-item:hover { color: var(--f600); }
+    .press-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--stone);
+    }
+    .press-quotes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .press-quote-card {
+      background: white;
+      border-radius: 3px;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(14,34,22,0.07);
+      position: relative;
+    }
+    .press-quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      line-height: 0.8;
+      color: var(--e300);
+      display: block;
+      margin-bottom: 1rem;
+    }
+    .press-quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text2);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+    .press-source {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--f500);
+    }
+
+    /* ─── CERTS ──────────────────────────────────────────────── */
+    #certs {
+      background: var(--f900);
+      padding: 5rem 0;
+    }
+    .certs-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .certs-header h2 {
+      font-size: 2.2rem;
+      color: var(--cream);
+      margin-bottom: 0.75rem;
+    }
+    .certs-header p {
+      color: rgba(247,242,234,0.55);
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .cert-card {
+      border: 1px solid rgba(247,242,234,0.1);
+      border-radius: 3px;
+      padding: 1.75rem;
+      background: rgba(247,242,234,0.03);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .cert-card:hover {
+      background: rgba(247,242,234,0.06);
+      border-color: rgba(247,242,234,0.2);
+    }
+    .cert-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--f600);
+      border-radius: 50%;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cert-icon svg { width: 18px; height: 18px; color: var(--sage-lt); }
+    .cert-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .cert-desc {
+      font-size: 0.8rem;
+      color: rgba(247,242,234,0.5);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────── */
+    #footer {
+      background: var(--f950);
+      color: var(--cream);
+      padding: 5rem 0 7rem; /* extra bottom for sticky bar clearance */
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(247,242,234,0.08);
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+    .footer-brand-sub {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.25rem;
+    }
+    .footer-bio {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(247,242,234,0.5);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(247,242,234,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(247,242,234,0.5);
+      font-size: 0.75rem;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .social-link:hover {
+      border-color: var(--sage);
+      color: var(--sage-lt);
+      background: rgba(107,158,122,0.1);
+    }
+    .footer-col h4 {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1.25rem;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .footer-links a {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: rgba(247,242,234,0.5);
+      transition: color 0.2s ease;
+    }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-contact-item {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: rgba(247,242,234,0.5);
+      margin-bottom: 0.6rem;
+      line-height: 1.5;
+    }
+    .footer-contact-item strong {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(247,242,234,0.35);
+      margin-bottom: 0.2rem;
+    }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copyright {
+      font-size: 0.78rem;
+      color: rgba(247,242,234,0.3);
+      font-weight: 300;
+    }
+    .footer-legal {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .footer-legal a {
+      font-size: 0.78rem;
+      color: rgba(247,242,234,0.3);
+      font-weight: 300;
+      transition: color 0.2s ease;
+    }
+    .footer-legal a:hover { color: rgba(247,242,234,0.6); }
+
+    /* ─── STICKY BOOK BAR ────────────────────────────────────── */
+    #sticky-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 190;
+      background: var(--f800);
+      border-top: 1px solid rgba(247,242,234,0.1);
+      padding: 1rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translateY(100%);
+      transition: transform 0.4s var(--ease-out);
+      box-shadow: 0 -8px 40px rgba(0,0,0,0.3);
+    }
+    #sticky-bar.visible { transform: translateY(0); }
+    .sticky-bar-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(247,242,234,0.7);
+    }
+    .sticky-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .sticky-bar-tel {
+      font-size: 0.8rem;
+      color: rgba(247,242,234,0.5);
+      font-weight: 300;
+    }
+    .btn-sticky-book {
+      background: var(--e500);
+      color: white;
+      padding: 0.7rem 1.75rem;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s var(--ease-spring);
+    }
+    .btn-sticky-book:hover { background: var(--e400); transform: translateY(-1px); }
+    .btn-sticky-book:active { transform: translateY(0); }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── MOBILE ─────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      #nav { padding: 1.25rem 1.5rem; }
+      #nav.scrolled { padding: 0.9rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .btn-nav-book { display: none; }
+
+      #stats {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 2.5rem 1.5rem;
+        gap: 1rem;
+      }
+      .stat-item::before { display: none; }
+      .stat-item { border-bottom: 1px solid var(--stone); padding-bottom: 1.25rem; }
+      .stat-item:nth-child(3), .stat-item:nth-child(4) { border-bottom: none; }
+
+      .booking-widget {
+        flex-direction: column;
+        border-radius: 4px;
+      }
+      .booking-field + .booking-field::before { display: none; }
+      .booking-field {
+        border-top: 1px solid #e8e3db;
+        padding: 0.9rem 1.25rem;
+      }
+      .btn-book-hero {
+        padding: 1.1rem;
+        width: 100%;
+        justify-content: center;
+        display: flex;
+      }
+
+      .rooms-grid { grid-template-columns: 1fr; }
+      .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .story-img-wrap img { height: 320px; }
+      .activities-grid { grid-template-columns: 1fr 1fr; }
+      .press-quotes { grid-template-columns: 1fr; }
+      .press-logos { gap: 1.5rem; }
+      .certs-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      #sticky-bar { padding: 0.9rem 1.5rem; }
+      .sticky-bar-text { display: none; }
+
+      .section-container { padding: 0 1.5rem; }
+      #rooms, #activities { padding: 4.5rem 0; }
+      #story { padding: 4.5rem 0; }
+      #book-direct { padding: 4rem 1.5rem; }
+    }
+    @media (max-width: 580px) {
+      .activities-grid { grid-template-columns: 1fr; }
+      .certs-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .story-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  NAV                                                 ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <nav id="nav">
+    <a href="#" class="nav-logo" aria-label="Finca Luna Nueva Lodge — Home">
+      <div class="nav-logo-mark">F</div>
+      <div class="nav-logo-text">
+        Finca Luna Nueva
+        <span>Eco-Lodge · Costa Rica</span>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#rooms">Stay</a>
+      <a href="#activities">Explore</a>
+      <a href="#story">Our Story</a>
+      <a href="#press">Press</a>
+      <a href="#footer">Contact</a>
+    </div>
+
+    <a href="https://www.simplebooking.it/ibe/hotel/16498" target="_blank" class="btn-nav-book">Book Direct</a>
+
+    <button class="hamburger" aria-label="Menu" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  HERO                                                ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <section id="hero" class="grain">
+
+    <!-- Photo background -->
+    <div id="hero-bg" aria-hidden="true"></div>
+
+    <!-- Animated bokeh -->
+    <div class="hero-bokeh" aria-hidden="true">
+      <div class="bokeh" style="width:180px;height:180px;left:12%;top:55%;background:rgba(45,107,66,0.18);animation-duration:14s;animation-delay:0s;"></div>
+      <div class="bokeh" style="width:120px;height:120px;left:75%;top:65%;background:rgba(61,138,88,0.14);animation-duration:18s;animation-delay:3s;"></div>
+      <div class="bokeh" style="width:90px;height:90px;left:40%;top:80%;background:rgba(45,107,66,0.12);animation-duration:12s;animation-delay:6s;"></div>
+      <div class="bokeh" style="width:200px;height:200px;left:88%;top:30%;background:rgba(29,74,46,0.1);animation-duration:20s;animation-delay:1s;"></div>
+      <div class="bokeh" style="width:70px;height:70px;left:5%;top:20%;background:rgba(107,158,122,0.15);animation-duration:16s;animation-delay:8s;"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow hero-eyebrow reveal">Costa Rica · Arenal Region</p>
+
+      <h1 class="display hero-headline reveal reveal-delay-1">
+        Regenerative<br>
+        <em class="display-italic">Rainforest</em><br>
+        Eco-Lodge
+      </h1>
+
+      <p class="hero-tagline reveal reveal-delay-2">
+        A sacred bond with this land and the regeneration of its most precious natural resources — since 1994.
+      </p>
+
+      <!-- BOOKING WIDGET -->
+      <div class="booking-widget reveal reveal-delay-3">
+        <div class="booking-field">
+          <label for="checkin">Check In</label>
+          <input type="date" id="checkin" min="">
+        </div>
+        <div class="booking-field">
+          <label for="checkout">Check Out</label>
+          <input type="date" id="checkout" min="">
+        </div>
+        <div class="booking-field">
+          <label for="guests">Guests</label>
+          <select id="guests">
+            <option>1 Adult</option>
+            <option selected>2 Adults</option>
+            <option>2 Adults + 1 Child</option>
+            <option>2 Adults + 2 Children</option>
+            <option>Group (6+)</option>
+          </select>
+        </div>
+        <button class="btn-book-hero" onclick="openBooking()">
+          Check Availability
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="eyebrow">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  STATS STRIP                                         ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <section id="stats">
+    <div class="stat-item reveal">
+      <span class="stat-num">207</span>
+      <span class="stat-unit">Acres</span>
+      <div class="stat-desc">Regenerative Farm &amp; Rainforest</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-num">300+</span>
+      <span class="stat-unit">Species</span>
+      <div class="stat-desc">Sacred Seeds Sanctuary</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-num">1994</span>
+      <span class="stat-unit">Founded</span>
+      <div class="stat-desc">Farming this land for 30+ years</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <span class="stat-num">40</span>
+      <span class="stat-unit">Beds</span>
+      <div class="stat-desc">Intimate &amp; Private Retreat</div>
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  ROOMS                                               ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <section id="rooms">
+    <!-- Wave top -->
+    <div class="wave-top">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,30 C240,60 480,0 720,30 C960,60 1200,0 1440,30 L1440,0 L0,0 Z" fill="#f7f2ea"/>
+      </svg>
+    </div>
+
+    <div class="section-container">
+      <div class="section-header centered reveal">
+        <p class="eyebrow" style="color:var(--e500);margin-bottom:0.75rem;">Accommodations</p>
+        <h2 class="display" style="font-size:clamp(2.5rem,4vw,3.8rem);color:var(--f700);margin-bottom:1rem;">Where You'll Stay</h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--text2);max-width:480px;margin:0 auto;">
+          Forty beds, four distinct experiences — all immersed in working rainforest.
+        </p>
+      </div>
+
+      <div class="rooms-grid">
+
+        <!-- Dome Suite -->
+        <div class="room-card reveal">
+          <div class="room-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2019/12/XT4A7532-scaled.jpg" alt="Dome Suite" loading="lazy">
+            <div class="room-img-overlay"></div>
+            <div class="room-badge">Most Popular</div>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Dome Suite</h3>
+            <p class="room-desc">A luminous geodesic dome perched above the canopy — ideal for couples seeking total rainforest immersion. Panoramic views, private deck, and the sound of the forest all around.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">King Bed</span>
+              <span class="amenity-tag">Private Deck</span>
+              <span class="amenity-tag">Rainforest Views</span>
+              <span class="amenity-tag">Romantic</span>
+            </div>
+            <div class="room-footer">
+              <span class="room-rate">From $220 / night</span>
+              <a href="https://www.simplebooking.it/ibe/hotel/16498" target="_blank" class="btn-room">
+                View &amp; Book
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Casita Esplendor -->
+        <div class="room-card reveal reveal-delay-1">
+          <div class="room-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2024/09/WEB-Casita-Esplendor-4813.jpg" alt="Casita Esplendor" loading="lazy">
+            <div class="room-img-overlay"></div>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Casita Esplendor</h3>
+            <p class="room-desc">The little house of moonbeams. A charming private casita wrapped in lush gardens, with a wraparound porch for morning coffee as howler monkeys wake the farm.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">Private Porch</span>
+              <span class="amenity-tag">Garden Views</span>
+              <span class="amenity-tag">Intimate</span>
+            </div>
+            <div class="room-footer">
+              <span class="room-rate">From $180 / night</span>
+              <a href="https://www.simplebooking.it/ibe/hotel/16498" target="_blank" class="btn-room">
+                View &amp; Book
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Casa de Barro -->
+        <div class="room-card reveal">
+          <div class="room-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2016/12/XT4A7468-scaled.jpg" alt="Casa de Barro" loading="lazy">
+            <div class="room-img-overlay"></div>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Casa de Barro</h3>
+            <p class="room-desc">An earthbag house built from the land itself. King bed, private bath, and raw natural beauty — a one-of-a-kind stay for travelers drawn to regenerative building.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">King Bed</span>
+              <span class="amenity-tag">Private Bathroom</span>
+              <span class="amenity-tag">Earthbag Build</span>
+            </div>
+            <div class="room-footer">
+              <span class="room-rate">From $155 / night</span>
+              <a href="https://www.simplebooking.it/ibe/hotel/16498" target="_blank" class="btn-room">
+                View &amp; Book
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Family Bungalows -->
+        <div class="room-card reveal reveal-delay-1">
+          <div class="room-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2016/10/XT4A7555-scaled.jpg" alt="Family Bungalows" loading="lazy">
+            <div class="room-img-overlay"></div>
+            <div class="room-badge" style="background:var(--f500);">Best for Families</div>
+          </div>
+          <div class="room-body">
+            <h3 class="room-name">Family Bungalows</h3>
+            <p class="room-desc">Spacious and welcoming, these bungalows are built for families and small groups. Private decks overlook the farmland and rainforest, with room for everyone to spread out.</p>
+            <div class="room-amenities">
+              <span class="amenity-tag">Multiple Beds</span>
+              <span class="amenity-tag">Farm Views</span>
+              <span class="amenity-tag">Groups Welcome</span>
+            </div>
+            <div class="room-footer">
+              <span class="room-rate">From $120 / night</span>
+              <a href="https://www.simplebooking.it/ibe/hotel/16498" target="_blank" class="btn-room">
+                View &amp; Book
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /rooms-grid -->
+    </div><!-- /container -->
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  STORY                                               ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <section id="story">
+    <div class="section-container">
+      <div class="story-grid">
+
+        <div class="story-img-wrap reveal">
+          <img src="https://fincalunanuevalodge.com/wp-content/uploads/2016/10/FARM-TOUR-scaled.jpeg" alt="Sacred Seeds Sanctuary — regenerative farm" loading="lazy">
+          <div class="story-img-overlay"></div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <div class="story-accent-line"></div>
+          <p class="eyebrow story-eyebrow">Our Story</p>
+          <h2 class="display story-headline">
+            A Living<br>
+            <em class="display-italic">Classroom</em><br>
+            &amp; Paradise
+          </h2>
+          <p class="story-body">
+            In 1994, we began farming this corner of the Costa Rican rainforest with organic ginger and turmeric. Thirty years later, Finca Luna Nueva has grown into the world's inaugural center for tropical regenerative agriculture — a 207-acre living laboratory where guests become participants in healing the land.
+          </p>
+          <p class="story-body">
+            At the heart of the farm lies the <strong style="color:var(--sage-lt);font-weight:400;">Sacred Seeds Sanctuary</strong> — a curated collection of over 300 species of tropical medicinal plants gathered from across the Americas. It is a living library of botanical knowledge, freely shared with researchers, healers, and curious travelers alike.
+          </p>
+          <p class="story-body">
+            We offer farm-to-table dining, guided rainforest hikes, spa treatments, yoga retreats, and workshops — all rooted in the same belief: that the health of the land and the health of its people are inseparable.
+          </p>
+
+          <div class="story-stats">
+            <div class="story-stat">
+              <span class="story-stat-num">30+</span>
+              <div class="story-stat-label">Years regenerating this land</div>
+            </div>
+            <div class="story-stat">
+              <span class="story-stat-num">300+</span>
+              <div class="story-stat-label">Medicinal plant species on site</div>
+            </div>
+            <div class="story-stat">
+              <span class="story-stat-num">#1</span>
+              <div class="story-stat-label">Tropical regenerative agriculture center</div>
+            </div>
+            <div class="story-stat">
+              <span class="story-stat-num">25 min</span>
+              <div class="story-stat-label">From La Fortuna &amp; Arenal Volcano</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  ACTIVITIES                                          ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <section id="activities">
+    <div class="section-container">
+      <div class="section-header centered reveal">
+        <p class="eyebrow" style="color:var(--e500);margin-bottom:0.75rem;">On-Site &amp; Nearby</p>
+        <h2 class="display" style="font-size:clamp(2.5rem,4vw,3.8rem);color:var(--f700);margin-bottom:1rem;">Explore &amp; Experience</h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--text2);max-width:500px;margin:0 auto;">
+          Every day here is different. Choose your depth of immersion.
+        </p>
+      </div>
+
+      <div class="activities-grid">
+
+        <div class="activity-card reveal">
+          <div class="activity-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2025/06/SLOTH-scaled.jpg" alt="Rainforest Day Pass" loading="lazy">
+            <div class="activity-img-overlay"></div>
+          </div>
+          <div class="activity-body">
+            <h3 class="activity-name">Rainforest Day Pass</h3>
+            <p class="activity-desc">Escape to our rainforest sanctuary for the day. Hike miles of trails through primary forest, farmland, and herbal gardens — no overnight stay required.</p>
+            <a href="#" class="btn-activity">
+              Learn More
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="activity-card reveal reveal-delay-1">
+          <div class="activity-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2025/03/20250320_121339-scaled.jpg" alt="Secret Garden Picnic" loading="lazy">
+            <div class="activity-img-overlay"></div>
+          </div>
+          <div class="activity-body">
+            <h3 class="activity-name">Secret Garden Picnic</h3>
+            <p class="activity-desc">Dine completely immersed in the rainforest. A private picnic experience for couples or small groups, surrounded by the sounds of the forest.</p>
+            <a href="#" class="btn-activity">
+              Learn More
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="activity-card reveal reveal-delay-2">
+          <div class="activity-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2024/11/WhatsApp-Image-2024-11-12-at-12.21.21-PM.jpeg" alt="Tortilla Making Workshop" loading="lazy">
+            <div class="activity-img-overlay"></div>
+          </div>
+          <div class="activity-body">
+            <h3 class="activity-name">Tortilla Making Workshop</h3>
+            <p class="activity-desc">An authentic Costa Rican culinary experience. Learn to make traditional tortillas by hand in our farm kitchen — from local corn to your table.</p>
+            <a href="#" class="btn-activity">
+              Learn More
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="activity-card reveal">
+          <div class="activity-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2025/06/ERI_6508-scaled-960x500_c.jpg" alt="White Water Tubing" loading="lazy">
+            <div class="activity-img-overlay"></div>
+          </div>
+          <div class="activity-body">
+            <h3 class="activity-name">White Water Tubing</h3>
+            <p class="activity-desc">A once-in-a-lifetime rush through the rivers of the Arenal region. Suitable for adventurous guests of all ages — guides provided.</p>
+            <a href="#" class="btn-activity">
+              Learn More
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="activity-card reveal reveal-delay-1">
+          <div class="activity-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2019/08/Emerald04-1.jpg" alt="Quetzals in the Cloud Forest" loading="lazy">
+            <div class="activity-img-overlay"></div>
+          </div>
+          <div class="activity-body">
+            <h3 class="activity-name">Quetzals in the Cloud Forest</h3>
+            <p class="activity-desc">One of Central America's most sought-after wildlife encounters. We have easy access to the quetzal's cloud forest habitat near Monteverde.</p>
+            <a href="#" class="btn-activity">
+              Learn More
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="activity-card reveal reveal-delay-2">
+          <div class="activity-img-wrap">
+            <img src="https://fincalunanuevalodge.com/wp-content/uploads/2019/07/unnamed-4.jpg" alt="Children's Eternal Rainforest Hike" loading="lazy">
+            <div class="activity-img-overlay"></div>
+          </div>
+          <div class="activity-body">
+            <h3 class="activity-name">Eternal Rainforest Hike</h3>
+            <p class="activity-desc">Hike in el Bosque Eterno de los Niños — the Children's Eternal Rainforest — one of Costa Rica's most beloved natural treasures, on our doorstep.</p>
+            <a href="#" class="btn-activity">
+              Learn More
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  BOOK DIRECT BANNER                                  ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <section id="book-direct">
+    <div class="book-direct-content reveal">
+      <p class="eyebrow book-direct-eyebrow">Best Rate Guarantee</p>
+      <h2 class="display book-direct-headline">Book Direct,<br><em class="display-italic">Save More</em></h2>
+      <p class="book-direct-sub">
+        The lowest rates are always on our website — not Expedia, not Booking.com, not anyone else.
+      </p>
+      <div class="book-direct-badges">
+        <div class="book-badge"><div class="book-badge-dot"></div> No booking fees</div>
+        <div class="book-badge"><div class="book-badge-dot"></div> Flexible cancellation</div>
+        <div class="book-badge"><div class="book-badge-dot"></div> Direct communication with our team</div>
+        <div class="book-badge"><div class="book-badge-dot"></div> Best available rate</div>
+      </div>
+      <a href="https://www.simplebooking.it/ibe/hotel/16498" target="_blank" class="btn-book-direct">
+        Reserve Directly
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  PRESS & AWARDS                                      ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <section id="press">
+    <div class="section-container">
+      <div class="press-intro reveal">
+        <p class="eyebrow" style="color:var(--e500);margin-bottom:0.75rem;">Recognition</p>
+        <h2 class="display" style="font-size:clamp(2rem,3.5vw,3rem);color:var(--f700);">As Featured In</h2>
+      </div>
+
+      <div class="press-logos reveal">
+        <div class="press-logo-item">The Guardian</div>
+        <div class="press-divider"></div>
+        <div class="press-logo-item">Rough Guides</div>
+        <div class="press-divider"></div>
+        <div class="press-logo-item">The Culturist</div>
+        <div class="press-divider"></div>
+        <div class="press-logo-item">Anywhere CR</div>
+        <div class="press-divider"></div>
+        <div class="press-logo-item">TripAdvisor</div>
+        <div class="press-divider"></div>
+        <div class="press-logo-item">KAYAK Awards</div>
+      </div>
+
+      <div class="press-quotes">
+        <div class="press-quote-card reveal">
+          <span class="press-quote-mark">"</span>
+          <p class="press-quote-text">One of the top 10 affordable eco lodges in all of Costa Rica — a place where sustainable living feels genuinely joyful rather than sacrificial.</p>
+          <span class="press-source">The Guardian</span>
+        </div>
+        <div class="press-quote-card reveal reveal-delay-1">
+          <span class="press-quote-mark">"</span>
+          <p class="press-quote-text">An enlightening farmstay deep in the Costa Rican rainforest — as much living classroom as it is a place to unwind.</p>
+          <span class="press-source">The Culturist</span>
+        </div>
+        <div class="press-quote-card reveal reveal-delay-2">
+          <span class="press-quote-mark">"</span>
+          <p class="press-quote-text">Among the 10 best eco lodges in Costa Rica — exceptional for its commitment to regenerative agriculture and genuine community connection.</p>
+          <span class="press-source">Rough Guides</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  CERTIFICATIONS                                      ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <section id="certs">
+    <div class="section-container">
+      <div class="certs-header reveal">
+        <h2 class="display">Our Commitments</h2>
+        <p>Independently verified, deeply held — not just logos on a page.</p>
+      </div>
+
+      <div class="certs-grid">
+        <div class="cert-card reveal">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="cert-name">Regenerative Resorts</div>
+          <p class="cert-desc">Certified member of the global regenerative hospitality network — verified practices that restore ecosystems rather than simply sustaining them.</p>
+        </div>
+        <div class="cert-card reveal reveal-delay-1">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="cert-name">Turismo Sostenible</div>
+          <p class="cert-desc">Costa Rica's national sustainable tourism certification (CST) — awarded for environmental, cultural, and social responsibility standards.</p>
+        </div>
+        <div class="cert-card reveal reveal-delay-2">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          </div>
+          <div class="cert-name">ICT Certified</div>
+          <p class="cert-desc">Officially recognized by the Instituto Costarricense de Turismo — Costa Rica's highest tourism authority.</p>
+        </div>
+        <div class="cert-card reveal">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm0 0v20M2 12h20"/></svg>
+          </div>
+          <div class="cert-name">Slow Food Costa Rica</div>
+          <p class="cert-desc">Member of the global Slow Food movement — committed to local, seasonal, and culturally significant food traditions.</p>
+        </div>
+        <div class="cert-card reveal reveal-delay-1">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="cert-name">Code of Conduct</div>
+          <p class="cert-desc">Certified protector of children's rights in tourism — zero tolerance policy on exploitation, actively enforced.</p>
+        </div>
+        <div class="cert-card reveal reveal-delay-2">
+          <div class="cert-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="cert-name">Carbon Underground</div>
+          <p class="cert-desc">Partner of the Carbon Underground — working to restore soil carbon through regenerative agricultural practices across the farm.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  FOOTER                                              ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <footer id="footer">
+    <div class="section-container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">Finca Luna Nueva</div>
+          <div class="footer-brand-sub">Eco-Lodge · Costa Rica</div>
+          <p class="footer-bio">A 207-acre regenerative rainforest farm and lodge in the Arenal region of Costa Rica. We believe the health of the land and its people are inseparable.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="3"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Stay</h4>
+          <ul class="footer-links">
+            <li><a href="#rooms">Rooms &amp; Rates</a></li>
+            <li><a href="https://www.simplebooking.it/ibe/hotel/16498" target="_blank">Make a Reservation</a></li>
+            <li><a href="#rooms">Romantic Getaway</a></li>
+            <li><a href="#rooms">Conference Center</a></li>
+            <li><a href="#rooms">Special Deals</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#activities">On-Site Tours</a></li>
+            <li><a href="#activities">Off-Site Adventures</a></li>
+            <li><a href="#activities">Spa &amp; Wellness</a></li>
+            <li><a href="#activities">Yoga &amp; Retreats</a></li>
+            <li><a href="#story">Sacred Seeds</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <strong>Address</strong>
+            La Tigra, San Carlos<br>Alajuela, Costa Rica
+          </div>
+          <div class="footer-contact-item">
+            <strong>Email</strong>
+            info@fincalunanuevalodge.com
+          </div>
+          <div class="footer-contact-item">
+            <strong>Check-in / Check-out</strong>
+            2:00 PM / 12:00 PM
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copyright">© 2025 Finca Luna Nueva Lodge. All rights reserved.</div>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Cancellation Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  STICKY BOOK BAR                                     ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <div id="sticky-bar" role="complementary" aria-label="Quick booking">
+    <div class="sticky-bar-text">Ready to book? We'll hold your dates.</div>
+    <div class="sticky-bar-right">
+      <div class="sticky-bar-tel">info@fincalunanuevalodge.com</div>
+      <a href="https://www.simplebooking.it/ibe/hotel/16498" target="_blank" class="btn-sticky-book">Reserve Now</a>
+    </div>
+  </div>
+
+
+  <!-- ╔══════════════════════════════════════════════════════╗ -->
+  <!-- ║  SCRIPTS                                             ║ -->
+  <!-- ╚══════════════════════════════════════════════════════╝ -->
+  <script>
+    // ── Hero bg parallax on load ──────────────────────────────
+    window.addEventListener('load', () => {
+      const bg = document.getElementById('hero-bg');
+      if (bg) bg.style.transform = 'scale(1)';
+    });
+
+    // ── Set min dates for booking inputs ─────────────────────
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('checkin').min = today;
+    document.getElementById('checkout').min = today;
+    document.getElementById('checkin').value = today;
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+    document.getElementById('checkout').value = tomorrow;
+
+    document.getElementById('checkin').addEventListener('change', function() {
+      document.getElementById('checkout').min = this.value;
+    });
+
+    // ── Booking redirect ──────────────────────────────────────
+    function openBooking() {
+      const cin = document.getElementById('checkin').value;
+      const cout = document.getElementById('checkout').value;
+      window.open('https://www.simplebooking.it/ibe/hotel/16498', '_blank');
+    }
+
+    // ── Nav scroll ────────────────────────────────────────────
+    const nav = document.getElementById('nav');
+    const stickyBar = document.getElementById('sticky-bar');
+    let heroHeight = document.getElementById('hero').offsetHeight;
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 80);
+      stickyBar.classList.toggle('visible', y > heroHeight * 0.7);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      heroHeight = document.getElementById('hero').offsetHeight;
+    });
+
+    // ── Scroll reveal ─────────────────────────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px 0px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Trigger hero reveals immediately
+    document.querySelectorAll('#hero .reveal').forEach(el => {
+      setTimeout(() => el.classList.add('revealed'), 100);
+    });
+
+    // ── Hamburger (mobile) ────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    // Simple mobile nav — could expand with a slide-out sheet
+    hamburger.addEventListener('click', () => {
+      alert('Navigation: Stay · Explore · Our Story · Press · Contact\n\nEmail: info@fincalunanuevalodge.com');
+    });
+  </script>
+
+</body>
+</html>
